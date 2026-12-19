@@ -99,8 +99,10 @@ mesh editing, accounts.
   trouble. System font, flat surfaces, hairlines. No glass, no gradients, no card grid.
 - The side panel is three tabs (Checks, Pockets, Setup) on both desktop and phone, so the phone
   layout is never one long page.
-- Icon: A (figure in section on slate) is in place as the working pick; options A, B and C are in
-  `design/icons/`. **Adam hasn't chosen yet.**
+- Icon: an outlined, hatched figure in section on the slate background, with the chip and magnet
+  pockets drawn in their colours (Adam's choice of style and background, 19 Dec 2026). The figure
+  must read as a toy at a glance: the first one, a bulb on a flared base, looked like something
+  else entirely. The bear is in place; the robot and rabbit alternatives are in `design/icons/`.
 
 ## 4. Testing
 
@@ -132,7 +134,7 @@ mesh editing, accounts.
 
 ## 7. Open decisions — Adam's call
 
-- Which icon (A, B or C).
+- Which figure the icon shows: bear (in place), robot or rabbit.
 - Whether the footprint centre should be the centre of area (as now) or the bounding-box centre.
 - Whether the chip's 15 mm sideways limit is right for how the box reads tags. Nobody has
   measured it.
