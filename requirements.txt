@@ -1,0 +1,7 @@
+fastapi==0.168.3
+uvicorn==0.54.0
+python-multipart==0.0.32
+numpy==2.5.3
+scipy==1.18.1
+pillow==13.0.0.post1
+manifold3d==4.0.0

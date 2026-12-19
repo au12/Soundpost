@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Soundpost</Name>
+  <Repository>ghcr.io/au12/soundpost:latest</Repository>
+  <Registry>https://github.com/au12/Soundpost/pkgs/container/soundpost</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>false</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/au12/Soundpost/issues</Support>
+  <Project>https://github.com/au12/Soundpost</Project>
+  <Overview>Soundpost turns a 3D figure into a printable custom Tonie. Upload an STL, 3MF or OBJ and it adds the three sealed pockets: two for the magnets in the base and one for the chip above them. It finds the best spot for the chip, measures every wall, and proves on the finished mesh that the pockets are sealed. When a model can't take them it says why in plain words, shows where, and tells you what to change, down to the smallest size that would fit. You get the figure as STL and 3MF, the pocket positions, and the layers to pause at. One small container, no account, no database, nothing leaves your network.</Overview>
+  <Category>Tools: Productivity: Status:Beta</Category>
+  <WebUI>http://[IP]:[PORT:8440]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/au12/Soundpost/main/unraid/soundpost.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/au12/Soundpost/main/icon.png</Icon>
+  <ExtraParams>--security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Web UI port" Target="8440" Default="8440" Mode="tcp" Description="Port for the Soundpost web interface." Type="Port" Display="always" Required="true" Mask="false">8440</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/soundpost" Mode="rw" Description="Settings, and the models you upload with their results (kept for 14 days unless you change that in Settings)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/soundpost</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode="" Description="Your time zone." Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the data folder (Unraid: 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the data folder (Unraid: 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

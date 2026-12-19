@@ -1,0 +1,15 @@
+{
+  "name": "Soundpost",
+  "short_name": "Soundpost",
+  "description": "Adds the magnet and chip pockets that turn a figure model into a printable Tonie.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f1",
+  "theme_color": "#1f2d36",
+  "icons": [
+    { "src": "static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "static/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

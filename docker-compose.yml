@@ -1,0 +1,15 @@
+services:
+  soundpost:
+    image: ghcr.io/au12/soundpost:latest
+    container_name: soundpost
+    restart: unless-stopped
+    ports:
+      - "8440:8440"
+    volumes:
+      - ./data:/data
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: America/New_York
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soundpost</title>
+<meta name="description" content="Adds the magnet and chip pockets that turn a figure model into a printable Tonie.">
+<meta name="theme-color" content="#1f2d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+<link rel="apple-touch-icon" href="static/icons/icon-192.png">
+<link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Soundpost, start over">
+    <img src="static/icons/icon-192.png" alt="" width="26" height="26">
+    <span>Soundpost</span>
+  </a>
+  <span class="bar-file" id="barFile"></span>
+  <nav class="bar-actions">
+    <button class="btn quiet" id="openBtn" type="button">Open<span class="wide-only"> a model</span></button>
+    <button class="btn quiet" id="recentBtn" type="button">Recent</button>
+    <button class="btn quiet" id="settingsBtn" type="button">Settings</button>
+  </nav>
+</header>
+
+<main id="app" class="app is-empty">
+  <!-- Empty state: the drop target -->
+  <section class="welcome" id="welcome">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a model file">
+      <svg class="drop-art" viewBox="0 0 120 150" aria-hidden="true">
+        <path class="art-body" d="M60 8c17 0 30 13 30 30 0 9-4 17-10 22 9 6 14 18 14 34v30h14v18H12v-18h14V94c0-16 5-28 14-34-6-5-10-13-10-22C30 21 43 8 60 8z"/>
+        <rect class="art-chip" x="54" y="62" width="12" height="34" rx="2"/>
+        <rect class="art-magnet" x="39" y="122" width="16" height="16" rx="2"/>
+        <rect class="art-magnet" x="65" y="122" width="16" height="16" rx="2"/>
+      </svg>
+      <h1>Drop a figure here</h1>
+      <p>Soundpost adds the two magnet pockets and the chip pocket that make it a Tonie, checks the walls, and tells you what to change if it can't.</p>
+      <p class="drop-kinds">STL, 3MF or OBJ</p>
+      <div class="drop-actions">
+        <button class="btn primary" id="chooseBtn" type="button">Choose a file</button>
+        <button class="btn" id="demoBtn" type="button">Try a demo figure</button>
+      </div>
+    </div>
+    <p class="welcome-error" id="welcomeError" role="alert" hidden></p>
+  </section>
+
+  <!-- Working view -->
+  <section class="stage" id="stage" hidden>
+    <div class="viewer" id="viewer">
+      <canvas id="canvas" aria-label="3D view of the figure with its pockets"></canvas>
+      <div class="view-tools" role="toolbar" aria-label="View">
+        <div class="seg" role="group" aria-label="Look">
+          <button type="button" data-look="xray" class="on">X-ray</button>
+          <button type="button" data-look="solid">Solid</button>
+          <button type="button" data-look="cut">Cutaway</button>
+        </div>
+        <div class="seg" role="group" aria-label="Camera">
+          <button type="button" data-cam="front">Front</button>
+          <button type="button" data-cam="side">Side</button>
+          <button type="button" data-cam="top">Top</button>
+          <button type="button" data-cam="iso">3/4</button>
+        </div>
+      </div>
+      <div class="cut-tools" id="cutTools" hidden>
+        <label for="cutPos">Cut</label>
+        <input type="range" id="cutPos" min="0" max="1000" value="500">
+        <div class="seg" role="group" aria-label="Cut direction">
+          <button type="button" data-cutaxis="y" class="on">Front to back</button>
+          <button type="button" data-cutaxis="x">Side to side</button>
+        </div>
+      </div>
+      <div class="legend" id="legend" hidden>
+        <span class="key magnet">Magnets</span><span class="key chip">Chip</span><span class="key nofit" id="legendNoFit" hidden>Doesn’t fit</span><span class="key thin" id="legendThin" hidden>Thin wall</span>
+      </div>
+      <div class="busy" id="busy" hidden role="status" aria-live="polite">
+        <div class="busy-box">
+          <p id="busyStage">Working</p>
+          <div class="meter"><i id="busyBar"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" type="button" data-tab="checks" aria-selected="true">Checks</button>
+        <button role="tab" type="button" data-tab="pockets" aria-selected="false">Pockets</button>
+        <button role="tab" type="button" data-tab="setup" aria-selected="false">Setup</button>
+      </div>
+      <div class="tabpane" id="tab-checks" role="tabpanel"></div>
+      <div class="tabpane" id="tab-pockets" role="tabpanel" hidden></div>
+      <div class="tabpane" id="tab-setup" role="tabpanel" hidden></div>
+    </aside>
+  </section>
+</main>
+
+<input type="file" id="file" accept=".stl,.3mf,.obj" hidden>
+
+<dialog id="settingsDlg" class="sheet">
+  <form method="dialog" id="settingsForm" novalidate>
+    <header><h2>Settings</h2><button class="btn quiet" value="cancel" type="submit" aria-label="Close">Close</button></header>
+    <div class="sheet-body" id="settingsBody"></div>
+    <footer>
+      <button class="btn quiet" type="button" id="settingsReset">Restore defaults</button>
+      <span class="grow"></span>
+      <span class="form-error" id="settingsError" role="alert"></span>
+      <button class="btn primary" type="button" id="settingsSave">Save settings</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="recentDlg" class="sheet narrow">
+  <form method="dialog">
+    <header><h2>Recent models</h2><button class="btn quiet" value="cancel" type="submit" aria-label="Close">Close</button></header>
+    <div class="sheet-body" id="recentBody"></div>
+  </form>
+</dialog>
+
+<script type="module" src="static/app.js"></script>
+</body>
+</html>
